@@ -41,12 +41,28 @@ Tests are grouped by category with colored headers:
 
 Each step shows pass/fail, duration, and expandable error details with expected vs. actual values. Failed tests have a "Fix this" button that sends the failure context back to the LLM for correction.
 
+## Requirements
+
+- Node.js 22 and npm. CI uses Node 22 and the Dockerfile builds on
+  `node:22-alpine`. Install with `npm ci`, which follows
+  `package-lock.json`.
+- Python 3.12, only for the language-mix check script
+  (`scripts/check-lang-ratio.py`), which CI runs with Python 3.12. The
+  script uses only the standard library, so no pip packages are needed.
+- Frontend packages, from `package.json`: React and React DOM 19.2.8,
+  WebLLM (`@mlc-ai/web-llm`) 0.2.84, Monaco Editor
+  (`@monaco-editor/react`) 4.7.0, Vite 6.4.3, TypeScript 7.0.2,
+  Tailwind CSS 3.4.19, Vitest 4.1.10.
+- A Cloudflare Workers account with Wrangler is optional, only for
+  deploying the CORS proxy in `proxy/` (`proxy/wrangler.toml`).
+- Docker is optional, only for the container path (`Dockerfile`).
+
 ## Run locally
 
 ```bash
 git clone https://github.com/kishanborad/ai-test-generator.git
 cd ai-test-generator
-npm install
+npm ci
 npm run dev
 ```
 
