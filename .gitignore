@@ -1,5 +1,34 @@
+# Node
 node_modules
 dist
 *.local
+
+# Test coverage
 coverage
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Local env
+.env
+.env.*
+
+# Cloudflare Workers (proxy/)
+.wrangler/
+.dev.vars
+
+# Cache
+.cache/
